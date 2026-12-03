@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: #05050a; color: #f4f4fb; font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+}
+.bg-anim {
+  background: radial-gradient(60% 50% at 20% 10%, rgba(139,92,246,.22), transparent 60%),
+              radial-gradient(50% 50% at 85% 85%, rgba(34,211,238,.16), transparent 60%),
+              #05050a;
+  background-size: 140% 140%;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+@keyframes drift { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+@layer components {
+.glass {
+  background: rgba(14, 14, 26, 0.55);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 8px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.btn {
+  @apply glass px-3 py-2 text-sm font-semibold tracking-wide rounded-lg transition-all duration-200 select-none;
+}
+.btn:hover { border-color: rgba(34,211,238,.7); box-shadow: 0 0 18px rgba(34,211,238,.3); }
+.btn-on { border-color: rgba(139,92,246,.9); background: rgba(139,92,246,.28); }
+.title-grad {
+  background: linear-gradient(90deg, #fff, #c4b5fd 45%, #22d3ee);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+}
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(139,92,246,.5); border-radius: 8px; }
